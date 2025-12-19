@@ -1,0 +1,681 @@
+/* BiscuitNutritionCalculator.css */
+.nutrition-calculator {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: 'Arial', sans-serif;
+}
+
+.calculator-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.calculator-header h2 {
+  color: #333;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.calculator-subtitle {
+  color: #666;
+  font-size: 1.2rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.calculator-content {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.calculator-sidebar {
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 20px;
+}
+
+.filter-section {
+  margin-bottom: 30px;
+}
+
+.filter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.filter-header h4 {
+  margin: 0;
+  color: #333;
+}
+
+.filter-toggle {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+.allergen-filters {
+  display: grid;
+  gap: 10px;
+}
+
+.filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.filter-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+.filter-label {
+  color: #555;
+}
+
+.biscuit-selector h4 {
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.biscuit-options {
+  display: grid;
+  gap: 15px;
+}
+
+.biscuit-option-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.biscuit-option {
+  flex: 1;
+  background: white;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  padding: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+}
+
+.biscuit-option:hover {
+  border-color: #ff6b6b;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 107, 107, 0.2);
+}
+
+.biscuit-option.selected {
+  border-color: #ff6b6b;
+  background: #fff5f5;
+}
+
+.biscuit-option-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.biscuit-icon {
+  font-size: 1.5rem;
+}
+
+.biscuit-name {
+  font-weight: bold;
+  color: #333;
+  flex: 1;
+}
+
+.biscuit-calories {
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.favorite-btn {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.favorite-btn:hover {
+  background: #f8f9fa;
+}
+
+.favorite-btn.favorited {
+  color: #ff6b6b;
+}
+
+.quantity-control {
+  margin-top: 30px;
+}
+
+.quantity-control h4 {
+  color: #333;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  background: #f8f9fa;
+  border-radius: 25px;
+  padding: 10px;
+}
+
+.quantity-btn {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quantity-btn:hover:not(:disabled) {
+  background: #ee5a52;
+  transform: scale(1.1);
+}
+
+.quantity-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.quantity-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 80px;
+}
+
+.quantity-number {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.quantity-label {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.calculator-main {
+  display: grid;
+  gap: 30px;
+}
+
+.selected-biscuit-info {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid #ff6b6b;
+}
+
+.selected-biscuit-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.biscuit-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.biscuit-icon-large {
+  font-size: 3rem;
+}
+
+.biscuit-title h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.8rem;
+}
+
+.calories-badge {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+  color: white;
+  padding: 8px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.health-gauge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.health-message {
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: bold;
+}
+
+.message-icon {
+  margin-right: 8px;
+}
+
+.allergen-alert {
+  background: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.allergen-alert h6 {
+  margin: 0 0 10px 0;
+  color: #856404;
+}
+
+.allergen-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.allergen-tag {
+  background: #856404;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.nutrition-bars-section h4 {
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.nutrition-bars {
+  display: grid;
+  gap: 15px;
+}
+
+.nutrition-bar {
+  background: white;
+  border-radius: 8px;
+  padding: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #333;
+}
+
+.bar-container {
+  height: 8px;
+  background: #e9ecef;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.daily-values-grid h4 {
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.dv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.daily-value-card {
+  background: white;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.dv-icon {
+  font-size: 2rem;
+}
+
+.dv-content h6 {
+  margin: 0 0 8px 0;
+  color: #333;
+  font-size: 1rem;
+}
+
+.dv-bar-container {
+  height: 6px;
+  background: #e9ecef;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 5px;
+}
+
+.dv-bar {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.dv-percentage {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.context-settings {
+  margin-top: 30px;
+}
+
+.context-setting {
+  margin-bottom: 25px;
+}
+
+.context-setting h5 {
+  color: #333;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.meal-buttons, .activity-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.meal-btn, .activity-btn {
+  background: white;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  padding: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+  font-weight: bold;
+}
+
+.meal-btn:hover, .activity-btn:hover {
+  border-color: #ff6b6b;
+  background: #fff5f5;
+}
+
+.meal-btn.active, .activity-btn.active {
+  border-color: #ff6b6b;
+  background: #ff6b6b;
+  color: white;
+}
+
+.meal-icon {
+  margin-right: 5px;
+}
+
+.meal-info, .exercise-info {
+  text-align: center;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.exercise-icon {
+  margin-right: 5px;
+}
+
+.comparison-toggle {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.toggle-btn {
+  background: linear-gradient(135deg, #4ecdc4, #44a08d);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(78, 205, 196, 0.4);
+}
+
+.toggle-btn.active {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+}
+
+.comparison-section {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.comparison-section h4 {
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.comparison-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.comparison-card {
+  background: white;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.comparison-card:hover {
+  border-color: #ff6b6b;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(255, 107, 107, 0.2);
+}
+
+.comparison-card.selected {
+  border-color: #ff6b6b;
+  background: #fff5f5;
+}
+
+.comparison-header {
+  margin-bottom: 15px;
+}
+
+.comparison-header h5 {
+  margin: 5px 0;
+  color: #333;
+}
+
+.comparison-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.stat-item {
+  background: #f8f9fa;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #666;
+  margin-bottom: 2px;
+}
+
+.stat-value {
+  display: block;
+  font-weight: bold;
+  color: #333;
+}
+
+.favorites-section {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.favorites-section h4 {
+  color: #333;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.favorite-card {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 15px;
+  position: relative;
+}
+
+.favorite-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.favorite-icon {
+  font-size: 1.5rem;
+}
+
+.favorite-name {
+  flex: 1;
+  font-weight: bold;
+  color: #333;
+}
+
+.remove-favorite {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #666;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.remove-favorite:hover {
+  background: #e9ecef;
+  color: #ff6b6b;
+}
+
+.favorite-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.favorite-stat {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+}
+
+.favorite-stat span:first-child {
+  color: #666;
+}
+
+.favorite-stat span:last-child {
+  font-weight: bold;
+  color: #333;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .calculator-content {
+    grid-template-columns: 1fr;
+  }
+
+  .selected-biscuit-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .meal-buttons, .activity-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .comparison-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .favorites-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dv-grid {
+    grid-template-columns: 1fr;
+  }
+}
